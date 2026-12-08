@@ -4,382 +4,253 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>BS BLACK TIGERS SHOP</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;700;800&display=swap');
-
-:root {
-  --purple: #a855f7;
-  --light: #d8b4fe;
-  --bg: #080610;
-  --card: #151020;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-
-* { box-sizing: border-box; scroll-behavior: smooth; }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: white;
-  font-family: Inter, sans-serif;
-  overflow-x: hidden;
+    background: #080610;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  z-index: -2;
-  background:
-    radial-gradient(circle at 20% 30%, #6415a655, transparent 30%),
-    radial-gradient(circle at 80% 60%, #8b28d455, transparent 28%),
-    radial-gradient(circle at 50% 90%, #3b147755, transparent 30%);
-  animation: backgroundMove 12s ease-in-out infinite alternate;
-}
-
-@keyframes backgroundMove {
-  from { transform: translate(-3%, -2%) scale(1); }
-  to { transform: translate(3%, 2%) scale(1.12); }
+html {
+    scroll-behavior: smooth;
 }
 
 header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 7%;
-  background: #090611dd;
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid #a855f733;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    background: #100b1c;
+    border-bottom: 1px solid #8b35ff;
 }
 
 .logo {
-  font-family: Orbitron, sans-serif;
-  font-weight: 900;
-  color: var(--light);
-  text-shadow: 0 0 15px var(--purple);
-  font-size: 19px;
+    color: #b66aff;
+    font-size: 23px;
+    font-weight: bold;
+    text-shadow: 0 0 15px #a442ff;
 }
-
-nav { display: flex; gap: 22px; align-items: center; }
 
 nav a {
-  color: #ddd;
-  text-decoration: none;
-  font-size: 13px;
-  transition: .2s;
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
 }
 
-nav a:hover { color: var(--light); }
-
-select, input {
-  background: #171021;
-  border: 1px solid #7136a0;
-  color: white;
-  padding: 10px;
-  border-radius: 9px;
+nav a:hover {
+    color: #bb73ff;
 }
 
 .hero {
-  min-height: 83vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 70px 20px;
-  position: relative;
-  overflow: hidden;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background:
+    radial-gradient(ellipse at center,
+    #321052 0%, #130b20 40%, #080610 75%);
 }
 
-.hero::before, .hero::after {
-  content: "";
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  filter: blur(90px);
-  background: #8b28d455;
-  animation: float 7s ease-in-out infinite alternate;
+.hero h1 {
+    font-size: clamp(35px, 7vw, 75px);
+    color: white;
+    text-shadow: 0 0 25px #a33cff;
+    margin-bottom: 15px;
 }
 
-.hero::before { top: 5%; left: -150px; }
-.hero::after { bottom: 0; right: -150px; animation-delay: 2s; }
-
-@keyframes float {
-  from { transform: translateY(-25px) scale(.9); }
-  to { transform: translateY(35px) scale(1.2); }
-}
-
-.hero-content { position: relative; z-index: 2; }
-
-.tag {
-  display: inline-block;
-  color: var(--light);
-  border: 1px solid #a855f777;
-  background: #8b28d422;
-  padding: 9px 18px;
-  border-radius: 30px;
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin-bottom: 25px;
-}
-
-h1 {
-  font-family: Orbitron, sans-serif;
-  font-size: clamp(38px, 7vw, 82px);
-  line-height: 1.12;
-  margin: 0;
-  text-shadow: 0 0 20px #a855f788, 0 0 55px #9333ea66;
-}
-
-h1 span {
-  color: var(--light);
-  display: block;
+.hero h1 span {
+    color: #b65cff;
 }
 
 .hero p {
-  color: #bdb4ca;
-  font-size: 16px;
-  margin: 25px auto 35px;
-  max-width: 550px;
-  line-height: 1.7;
+    color: #c9b9d8;
+    font-size: 17px;
+    margin-bottom: 35px;
 }
 
-.main-button {
-  position: relative;
-  display: inline-block;
-  padding: 18px 38px;
-  border: 1px solid #e9d5ff;
-  border-radius: 13px;
-  color: white;
-  background: linear-gradient(110deg, #6d28d9, #a855f7, #7e22ce);
-  background-size: 200% 200%;
-  font-size: 15px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  text-decoration: none;
-  box-shadow: 0 0 20px #a855f7aa, 0 0 55px #9333ea66;
-  animation: buttonGlow 3s ease infinite;
-  transition: .25s;
+.shop-button {
+    padding: 18px 45px;
+    background: linear-gradient(90deg, #7927d9, #bd65ff);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px #9b4dff;
+    transition: .3s;
 }
 
-@keyframes buttonGlow {
-  0%, 100% { background-position: 0% 50%; box-shadow: 0 0 20px #a855f7aa; }
-  50% { background-position: 100% 50%; box-shadow: 0 0 38px #c084fc; }
+.shop-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #bd65ff;
 }
 
-.main-button:hover {
-  transform: translateY(-5px) scale(1.06);
-  box-shadow: 0 0 30px #c084fc, 0 0 80px #9333ea;
+.hero .small {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #907da3;
 }
 
-.small-info {
-  color: #8e829f;
-  font-size: 12px;
-  margin-top: 20px;
+section {
+    padding: 70px 7%;
 }
-
-section { padding: 75px 7%; }
 
 .section-title {
-  text-align: center;
-  font-family: Orbitron, sans-serif;
-  font-size: clamp(25px, 4vw, 38px);
-  margin-bottom: 12px;
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 15px;
 }
 
-.section-subtitle {
-  text-align: center;
-  color: #9c91aa;
-  margin-bottom: 40px;
+.section-title span {
+    color: #b65cff;
 }
 
-.toolbar {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 30px;
+.subtitle {
+    text-align: center;
+    color: #a99bb8;
+    margin-bottom: 45px;
+}
+
+.currency {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.currency button {
+    background: #1b1028;
+    border: 1px solid #963fff;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.currency button.active,
+.currency button:hover {
+    background: #923cff;
+    box-shadow: 0 0 15px #923cff;
 }
 
 .products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 23px;
-  max-width: 1150px;
-  margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px;
+    max-width: 1050px;
+    margin: auto;
 }
 
 .product {
-  background: linear-gradient(145deg, #1d142b, #100c19);
-  border: 1px solid #9b4dff66;
-  border-radius: 18px;
-  padding: 25px;
-  text-align: center;
-  position: relative;
-  transition: .3s;
-  box-shadow: 0 0 12px #9b4dff44;
+    background: linear-gradient(145deg, #1a1027, #0d0915);
+    border: 1px solid #7531a9;
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: .3s;
+    box-shadow: 0 0 12px #9b4dff;
 }
 
 .product:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 0 25px #c77dff;
-  border-color: #c084fc;
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #c77dff;
 }
 
-.product-art {
-  height: 145px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  font-size: 55px;
-  margin-bottom: 20px;
-  background: radial-gradient(circle, #8b28d455, #21122e);
-  text-shadow: 0 0 25px #c084fc;
+.product-image {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 75px;
+    background: radial-gradient(circle, #48216b, #170d23);
+    border-radius: 10px;
+    margin-bottom: 22px;
 }
 
-.product h3 { margin: 8px 0; }
-.product p { color: #aaa0b7; font-size: 13px; }
-.price { color: var(--light); font-size: 23px; font-weight: 900; margin: 18px; }
-
-.product button, .action-button {
-  border: 0;
-  background: linear-gradient(100deg, #7e22ce, #a855f7);
-  color: white;
-  padding: 12px 19px;
-  border-radius: 9px;
-  cursor: pointer;
-  font-weight: 800;
-  transition: .2s;
+.product h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
 }
 
-.product button:hover, .action-button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 20px #a855f7;
+.product p {
+    color: #b6a4c7;
+    margin-bottom: 20px;
 }
 
-.product button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-  transform: none;
+.price {
+    color: #c47bff;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
 }
 
-.label {
-  display: inline-block;
-  background: #7136a044;
-  color: #d8b4fe;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 10px;
+.buy-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    background: linear-gradient(90deg, #7729c9, #a94dff);
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
 }
 
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 18px;
-  max-width: 1000px;
-  margin: auto;
+.buy-button:hover {
+    box-shadow: 0 0 20px #a94dff;
+    transform: scale(1.03);
 }
 
-.info-card {
-  background: #171020;
-  border: 1px solid #873dc955;
-  padding: 25px;
-  border-radius: 15px;
-  text-align: center;
+.about {
+    text-align: center;
+    background: #100a19;
 }
 
-.info-card h3 { color: var(--light); }
-
-.faq {
-  max-width: 800px;
-  margin: auto;
+.about p {
+    color: #b8a9c7;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
 }
-
-details {
-  background: #171020;
-  border: 1px solid #873dc955;
-  padding: 18px;
-  border-radius: 12px;
-  margin: 12px 0;
-}
-
-summary { cursor: pointer; color: var(--light); font-weight: 700; }
-details p { color: #aaa0b7; line-height: 1.6; }
-
-#cart {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 30;
-  background: #241432;
-  border: 1px solid #bd7aff;
-  border-radius: 14px;
-  padding: 14px 20px;
-  box-shadow: 0 0 20px #9333ea77;
-  cursor: pointer;
-  color: white;
-  font-weight: 800;
-}
-
-#cartPanel {
-  display: none;
-  position: fixed;
-  z-index: 40;
-  right: 20px;
-  bottom: 85px;
-  width: min(340px, calc(100vw - 40px));
-  background: #171020;
-  border: 1px solid #a855f7;
-  box-shadow: 0 0 30px #9333ea66;
-  border-radius: 16px;
-  padding: 20px;
-}
-
-.cart-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid #ffffff18;
-  font-size: 13px;
-}
-
-#cartPanel button { margin-top: 12px; }
 
 footer {
-  padding: 35px 20px;
-  text-align: center;
-  color: #81758e;
-  border-top: 1px solid #a855f733;
-  font-size: 12px;
+    background: #080610;
+    border-top: 1px solid #45215e;
+    text-align: center;
+    padding: 25px;
+    color: #81718e;
+    font-size: 13px;
 }
 
-#notice {
-  position: fixed;
-  bottom: 90px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #251536;
-  border: 1px solid #b66cff;
-  padding: 13px 20px;
-  border-radius: 10px;
-  box-shadow: 0 0 20px #9333ea88;
-  display: none;
-  z-index: 60;
-  text-align: center;
-  width: max-content;
-  max-width: 90%;
-}
+@media(max-width: 600px) {
+    header {
+        padding: 15px;
+        height: auto;
+        flex-direction: column;
+        gap: 15px;
+    }
 
-@media(max-width:650px) {
-  header { flex-wrap: wrap; gap: 15px; }
-  nav { gap: 12px; flex-wrap: wrap; }
-  nav a { font-size: 11px; }
-  section { padding: 60px 5%; }
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
 }
 </style>
 </head>
@@ -387,206 +258,128 @@ footer {
 <body>
 
 <header>
-  <div class="logo">BS BLACK TIGERS</div>
-  <nav>
-    <a href="#home">GŁÓWNA</a>
-    <a href="#shop">SKLEP</a>
-    <a href="#about">O NAS</a>
-    <a href="#contact">KONTAKT</a>
-    <select id="currency" onchange="renderProducts();renderCart();">
-      <option value="PLN">PLN</option>
-      <option value="EUR">EUR</option>
-      <option value="USD">USD</option>
-    </select>
-  </nav>
+    <div class="logo">BS BLACK TIGERS</div>
+
+    <nav>
+        <a href="#home">Główna</a>
+        <a href="#shop">Sklep</a>
+        <a href="#about">O nas</a>
+    </nav>
 </header>
 
 <main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="tag">✦ OFFICIAL PROJECT ✦</div>
-    <h1>BS BLACK <span>TIGERS SHOP</span></h1>
-    <p>Witaj w naszym świecie. Odkryj wyjątkowe produkty i poznaj nowy poziom stylu.</p>
-    <a href="#shop" class="main-button">✦ PRZEJDŹ DO SKLEPU ✦</a>
-    <div class="small-info">BLACK TIGERS • GAMING • PURPLE STYLE</div>
-  </div>
-</section>
 
-<section id="shop">
-  <h2 class="section-title">NASZ SKLEP</h2>
-  <p class="section-subtitle">Wybierz coś dla siebie</p>
+<div class="hero" id="home">
+    <h1>YOUR NEXT <span>UPGRADE.</span></h1>
 
-  <div class="toolbar">
-    <input id="search" placeholder="Szukaj produktu..." oninput="renderProducts()">
-    <select id="sort" onchange="renderProducts()">
-      <option value="default">Domyślnie</option>
-      <option value="low">Cena: od najniższej</option>
-      <option value="high">Cena: od najwyższej</option>
-    </select>
-  </div>
+    <p>Witaj w BS BLACK TIGERS SHOP</p>
 
-  <div class="products" id="products"></div>
-  <p class="small-info" style="text-align:center;margin-top:25px">
-    Ceny i przeliczniki są przykładowe. Produkty mają charakter demonstracyjny.
-  </p>
-</section>
+    <button class="shop-button"
+    onclick="document.getElementById('shop').scrollIntoView()">
+        PRZEJDŹ DO SKLEPU
+    </button>
 
-<section id="about">
-  <h2 class="section-title">O NAS</h2>
-  <p class="section-subtitle">Witamy w świecie Black Tigers</p>
-  <div class="info-grid">
-    <div class="info-card">
-      <h3>✦ Nasz styl</h3>
-      <p>Fioletowy neon, gamingowy klimat i wyjątkowy wygląd.</p>
+    <div class="small">
+        BLACK TIGERS • GAMING • SHOP
     </div>
-    <div class="info-card">
-      <h3>✦ Nasz projekt</h3>
-      <p>Tworzymy miejsce dla osób, które lubią gaming i ciekawy design.</p>
-    </div>
-    <div class="info-card">
-      <h3>✦ Nowości</h3>
-      <p>Obserwuj stronę, aby zobaczyć kolejne aktualizacje.</p>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <h2 class="section-title">FAQ</h2>
-  <p class="section-subtitle">Najczęściej zadawane pytania</p>
-  <div class="faq">
-    <details>
-      <summary>Jak działa koszyk?</summary>
-      <p>Możesz dodawać produkty do demonstracyjnego koszyka i sprawdzać jego zawartość.</p>
-    </details>
-    <details>
-      <summary>Czy można zmienić walutę?</summary>
-      <p>Tak. W prawym górnym rogu wybierz PLN, EUR albo USD.</p>
-    </details>
-    <details>
-      <summary>Czy płatności są już aktywne?</summary>
-      <p>Nie. Strona nie obsługuje prawdziwych płatności. Nie wpisuj tutaj danych karty ani BLIK.</p>
-    </details>
-  </div>
-</section>
-
-<section id="contact">
-  <h2 class="section-title">KONTAKT</h2>
-  <p class="section-subtitle">BS BLACK TIGERS SHOP</p>
-  <div class="info-card">
-    <h3>Masz pytanie?</h3>
-    <p>Informacje kontaktowe zostaną dodane w kolejnej aktualizacji.</p>
-  </div>
-</section>
-</main>
-
-<button id="cart" onclick="toggleCart()">🛒 KOSZYK (<span id="cartCount">0</span>)</button>
-
-<div id="cartPanel">
-  <h3>Twój koszyk</h3>
-  <div id="cartItems"></div>
-  <h3 id="total">Razem: 0 PLN</h3>
-  <button class="action-button" onclick="checkout()">Przejdź dalej</button>
-  <button class="action-button" onclick="toggleCart()">Zamknij</button>
 </div>
 
-<div id="notice"></div>
+<section id="shop">
+
+    <h2 class="section-title">
+        NASZ <span>SKLEP</span>
+    </h2>
+
+    <p class="subtitle">
+        Wybierz produkt, który Cię interesuje.
+    </p>
+
+    <div class="currency">
+        <button class="active" onclick="changeCurrency('PLN', this)">PLN</button>
+        <button onclick="changeCurrency('USD', this)">USD</button>
+        <button onclick="changeCurrency('EUR', this)">EUR</button>
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+            <div class="product-image">🐯</div>
+            <h3>BLACK TIGER</h3>
+            <p>Wyjątkowy produkt Black Tigers.</p>
+            <div class="price" data-price="25">25 PLN</div>
+            <button class="buy-button" onclick="buy('BLACK TIGER')">
+                KUP TERAZ
+            </button>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🔫</div>
+            <h3>AK</h3>
+            <p>Zwykły AK – oferta sklepu.</p>
+            <div class="price" data-price="40">40 PLN</div>
+            <button class="buy-button" onclick="buy('AK')">
+                KUP TERAZ
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">
+        O <span>NAS</span>
+    </h2>
+
+    <p>
+        BS BLACK TIGERS SHOP to gamingowy projekt
+        stworzony z myślą o społeczności graczy.
+        Zapraszamy do zapoznania się z naszą ofertą!
+    </p>
+</section>
+
+</main>
 
 <footer>
-  © 2026 BS BLACK TIGERS SHOP • Projekt niezależny, niepowiązany oficjalnie z Roblox ani BlockSpin.
+    © 2026 BS BLACK TIGERS SHOP
+    <br><br>
+    Wszystkie prawa zastrzeżone.
 </footer>
 
 <script>
-const products = [
-  { id: 1, name: "BLACK TIGER", description: "Wyjątkowy styl Black Tigers.", price: 49.99, icon: "🐅", label: "POPULARNY" },
-  { id: 2, name: "TIGER DESIGN", description: "Specjalny motyw projektu.", price: 29.99, icon: "✦", label: "DESIGN" },
-  { id: 3, name: "PREMIUM PACK", description: "Pakiet demonstracyjny premium.", price: 69.99, icon: "💜", label: "PREMIUM" },
-  { id: 4, name: "SPECIAL EDITION", description: "Limitowany wygląd demonstracyjny.", price: 89.99, icon: "👑", label: "SPECIAL" }
-];
+let currency = "PLN";
 
-const rates = { PLN: 1, EUR: 1 / 4.30, USD: 1 / 4.00 };
-const symbols = { PLN: "zł", EUR: "€", USD: "$" };
-let cart = [];
+const rates = {
+    PLN: 1,
+    USD: 0.26,
+    EUR: 0.23
+};
 
-function currency() {
-  return document.getElementById("currency").value;
+function changeCurrency(newCurrency, button) {
+    currency = newCurrency;
+
+    document.querySelectorAll(".currency button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    document.querySelectorAll(".price").forEach(price => {
+        let original = Number(price.dataset.price);
+        let converted = original * rates[currency];
+
+        price.textContent =
+            converted.toFixed(2) + " " + currency;
+    });
 }
 
-function money(price) {
-  const c = currency();
-  return (price * rates[c]).toFixed(2) + " " + symbols[c];
+function buy(product) {
+    alert(
+        "Wybrany produkt: " + product +
+        "\nWaluta: " + currency +
+        "\n\nTo jest wersja demonstracyjna sklepu. " +
+        "Zakupy i płatności nie są jeszcze aktywne."
+    );
 }
-
-function renderProducts() {
-  const search = document.getElementById("search").value.toLowerCase();
-  const sort = document.getElementById("sort").value;
-  let list = products.filter(p => p.name.toLowerCase().includes(search));
-
-  if (sort === "low") list.sort((a,b) => a.price - b.price);
-  if (sort === "high") list.sort((a,b) => b.price - a.price);
-
-  document.getElementById("products").innerHTML = list.map(p => `
-    <article class="product">
-      <div class="product-art">${p.icon}</div>
-      <span class="label">${p.label}</span>
-      <h3>${p.name}</h3>
-      <p>${p.description}</p>
-      <div class="price">${money(p.price)}</div>
-      <button onclick="addToCart(${p.id})">＋ DODAJ DO KOSZYKA</button>
-    </article>
-  `).join("");
-
-  if (!list.length) {
-    document.getElementById("products").innerHTML =
-      "<p>Nie znaleziono produktu.</p>";
-  }
-}
-
-function addToCart(id) {
-  const product = products.find(p => p.id === id);
-  cart.push(product);
-  renderCart();
-  showNotice("Dodano " + product.name + " do koszyka!");
-}
-
-function removeFromCart(index) {
-  cart.splice(index, 1);
-  renderCart();
-}
-
-function renderCart() {
-  document.getElementById("cartCount").textContent = cart.length;
-
-  document.getElementById("cartItems").innerHTML = cart.length
-    ? cart.map((p,i) => `
-      <div class="cart-line">
-        <span>${p.name} — ${money(p.price)}</span>
-        <button onclick="removeFromCart(${i})">Usuń</button>
-      </div>
-    `).join("")
-    : "<p>Twój koszyk jest pusty.</p>";
-
-  const total = cart.reduce((sum,p) => sum + p.price, 0);
-  document.getElementById("total").textContent = "Razem: " + money(total);
-}
-
-function toggleCart() {
-  const panel = document.getElementById("cartPanel");
-  panel.style.display = panel.style.display === "block" ? "none" : "block";
-}
-
-function checkout() {
-  showNotice("To tylko demonstracja — prawdziwe płatności nie są podłączone. Nie wpisuj danych karty ani BLIK.");
-}
-
-function showNotice(message) {
-  const notice = document.getElementById("notice");
-  notice.textContent = message;
-  notice.style.display = "block";
-  setTimeout(() => notice.style.display = "none", 2800);
-}
-
-renderProducts();
-renderCart();
 </script>
 
 </body>
