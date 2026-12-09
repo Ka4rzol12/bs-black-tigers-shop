@@ -103,10 +103,16 @@ nav a:hover {color:var(--light)}
  border:1px solid #c17aff25;
  border-radius:50%;
  animation:pulse 5s infinite;
+ pointer-events:none;
 }
 .hero:after {width:500px;height:500px;animation-delay:1s}
 
-.hero-content {position:relative;z-index:2;max-width:850px}
+.hero-content {
+ position:relative;
+ z-index:2;
+ max-width:900px;
+ width:100%;
+}
 
 .tag {
  display:inline-block;
@@ -136,6 +142,52 @@ nav a:hover {color:var(--light)}
  margin:22px auto 30px;
 }
 
+/* TYGRYS I GLOWNE PRZYCISKI */
+.hero-showcase {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:35px;
+ margin-top:35px;
+ flex-wrap:wrap;
+}
+
+.tiger-logo {
+ width:230px;
+ height:230px;
+ object-fit:contain;
+ filter:
+ drop-shadow(0 0 12px #a855f7)
+ drop-shadow(0 0 30px #a855f7);
+ animation:tigerFloat 4s ease-in-out infinite;
+}
+
+.tiger-frame {
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.tiger-frame:before {
+ content:"";
+ position:absolute;
+ width:220px;
+ height:220px;
+ border-radius:50%;
+ background:#a855f7;
+ filter:blur(85px);
+ opacity:.35;
+ animation:tigerGlow 3s ease-in-out infinite alternate;
+}
+
+.hero-actions {
+ display:flex;
+ flex-direction:column;
+ gap:14px;
+ align-items:center;
+}
+
 .btn {
  display:inline-block;
  border:0;
@@ -147,7 +199,10 @@ nav a:hover {color:var(--light)}
  box-shadow:0 0 22px #963bdf66;
  transition:.3s;
 }
-.btn:hover {transform:translateY(-4px);box-shadow:0 0 32px #ad5aff}
+.btn:hover {
+ transform:translateY(-4px);
+ box-shadow:0 0 32px #ad5aff;
+}
 .btn-secondary {
  background:#21152d;
  border:1px solid var(--border);
@@ -266,10 +321,16 @@ nav a:hover {color:var(--light)}
  position:absolute;
  inset:0;
  background:linear-gradient(135deg,transparent,#ffffff08);
+ pointer-events:none;
 }
 .product-info {padding:19px}
 .product-info h3 {font-size:18px;margin-bottom:9px}
-.product-info p {color:var(--muted);font-size:12px;line-height:1.6;min-height:38px}
+.product-info p {
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+ min-height:38px;
+}
 .product-price {
  color:#d3a3ff;
  font-family:Orbitron;
@@ -453,6 +514,14 @@ footer strong {color:#c99aff;font-family:Orbitron}
  0%,100% {transform:scale(.9);opacity:.2}
  50% {transform:scale(1.15);opacity:.6}
 }
+@keyframes tigerFloat {
+ 0%,100% {transform:translateY(0) rotate(-2deg)}
+ 50% {transform:translateY(-13px) rotate(2deg)}
+}
+@keyframes tigerGlow {
+ from {opacity:.2;transform:scale(.85)}
+ to {opacity:.55;transform:scale(1.15)}
+}
 
 @media(max-width:1000px) {
  .products {grid-template-columns:repeat(2,1fr)}
@@ -462,7 +531,12 @@ footer strong {color:#c99aff;font-family:Orbitron}
  nav {gap:12px;flex-wrap:wrap}
  nav a {font-size:11px}
  .logo {font-size:15px}
- .hero {min-height:550px}
+ .hero {min-height:600px}
+ .hero-showcase {gap:20px}
+ .tiger-logo {width:175px;height:175px}
+ .tiger-frame:before {width:160px;height:160px}
+ .hero-actions {width:100%}
+ .hero-actions .btn {width:100%;max-width:280px}
  .section {padding:65px 5%}
  .products {grid-template-columns:1fr}
  .stats {grid-template-columns:1fr}
@@ -493,14 +567,29 @@ footer strong {color:#c99aff;font-family:Orbitron}
 <section class="hero" id="home">
  <div class="hero-content">
   <div class="tag">✦ OFFICIAL GAMING SHOP ✦</div>
+
   <h1>BS BLACK<br><span>TIGERS SHOP</span></h1>
+
   <p>
    Witaj w świecie Black Tigers.
    Odkryj naszą kolekcję, poznaj wyjątkowy gamingowy styl
    i znajdź coś dla siebie.
   </p>
-  <a href="#shop" class="btn">ODKRYJ SKLEP →</a>
-  <a href="#about" class="btn btn-secondary">DOWIEDZ SIĘ WIĘCEJ</a>
+
+  <div class="hero-showcase">
+   <div class="tiger-frame">
+    <img
+     src="tiger.png"
+     alt="Black Tigers - tygrys z fioletową koroną"
+     class="tiger-logo"
+    >
+   </div>
+
+   <div class="hero-actions">
+    <a href="#shop" class="btn">PRZEJDŹ DO SKLEPU →</a>
+    <a href="#about" class="btn btn-secondary">DOWIEDZ SIĘ WIĘCEJ</a>
+   </div>
+  </div>
  </div>
 </section>
 
